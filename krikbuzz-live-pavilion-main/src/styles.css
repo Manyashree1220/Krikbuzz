@@ -1,0 +1,330 @@
+/*
+ * Krikbuzz Live — "The Live Pavilion" design system.
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load through <link> tags in
+ * src/routes/__root.tsx and are named in the --font-* tokens below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * Semantic tokens → Tailwind utilities.
+ * Components use these names only (bg-pavilion, text-lime, border-control, ...);
+ * raw colour utilities are not used anywhere in the app.
+ */
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display:
+    "Barlow Condensed", "Arial Narrow", "Roboto Condensed", ui-sans-serif, system-ui, sans-serif;
+
+  /* Geometry: 6px small controls, 8px inputs/buttons, 12px scoreboard, 16px dialogs/sheets */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Pavilion (scoreboard / brand surfaces) */
+  --color-pavilion: var(--pavilion);
+  --color-pavilion-raised: var(--pavilion-raised);
+  --color-pavilion-line: var(--pavilion-line);
+  --color-pavilion-foreground: var(--pavilion-foreground);
+  --color-pavilion-muted: var(--pavilion-muted);
+  --color-lime: var(--lime);
+  --color-lime-foreground: var(--lime-foreground);
+
+  /* Delivery + status semantics */
+  --color-control: var(--control);
+  --color-wicket: var(--wicket);
+  --color-wicket-soft: var(--wicket-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-four-soft: var(--four-soft);
+  --color-six: var(--six);
+
+  --shadow-float: 0 8px 24px -8px color-mix(in oklab, var(--pavilion) 35%, transparent);
+  --shadow-overlay: 0 24px 60px -20px color-mix(in oklab, var(--pavilion) 55%, transparent);
+
+  --animate-pulse-dot: pulse-dot 160ms var(--ease-out-soft) both;
+  --animate-pulse-four: pulse-mark 220ms var(--ease-out-soft) both;
+  --animate-pulse-six: pulse-mark 280ms var(--ease-out-soft) both;
+  --animate-pulse-wicket: pulse-mark 300ms var(--ease-out-soft) both;
+  --animate-row-in: row-in 160ms var(--ease-out-soft) both;
+  --animate-row-flash: row-flash 1400ms ease-out both;
+  --animate-fade-in: fade-in 120ms ease-out both;
+  --animate-confirm: confirm-in 180ms var(--ease-out-soft) both;
+  --animate-points: points-in 240ms var(--ease-out-soft) both;
+  --animate-sheet-in: sheet-in 200ms var(--ease-out-soft) both;
+  --animate-dialog-in: dialog-in 200ms var(--ease-out-soft) both;
+  --animate-pending: pending-dots 1200ms ease-in-out infinite;
+  --animate-score: score-emphasis var(--motion-score) ease-out both;
+}
+
+:root {
+  /* Palette (hex source in comments) */
+  --pavilion: oklch(0.3199 0.0499 172.35); /* #123B30 Pavilion Green */
+  --pavilion-raised: oklch(0.3717 0.0576 170.92); /* #1A4A3C */
+  --pavilion-line: oklch(0.4152 0.0516 171.09); /* #2C5548 */
+  --pavilion-foreground: oklch(0.9672 0.0069 124.45); /* #F3F5F0 */
+  --pavilion-muted: oklch(0.8191 0.0299 156.5); /* #B5CABC */
+  --lime: oklch(0.9228 0.1459 122.09); /* #D5F582 Match Lime — dark surfaces only */
+  --lime-foreground: oklch(0.3199 0.0499 172.35);
+
+  --background: oklch(0.9672 0.0069 124.45); /* #F3F5F0 */
+  --foreground: oklch(0.2487 0.0246 158.93); /* #17251D */
+  --card: oklch(1 0 0); /* #FFFFFF */
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.4457 0.0898 160.53); /* #176343 */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.9431 0.0119 133.38); /* #E9EEE6 */
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.9431 0.0119 133.38); /* #E9EEE6 */
+  --muted-foreground: oklch(0.477 0.0233 159.06); /* #526158 */
+  --accent: oklch(0.9431 0.0119 133.38);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.5037 0.1792 20.66); /* #B42335 */
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.8947 0.016 139.44); /* #D7DFD5 decorative */
+  --input: oklch(0.6476 0.029 155.61); /* #819487 control */
+  --control: oklch(0.6476 0.029 155.61);
+  --ring: oklch(0.4457 0.0898 160.53);
+
+  --wicket: oklch(0.5037 0.1792 20.66); /* #B42335 */
+  --wicket-soft: oklch(0.9341 0.0243 11.3);
+  --warning: oklch(0.5191 0.1085 66.06); /* #925A12 */
+  --warning-soft: oklch(0.9405 0.033 83.71);
+  --info: oklch(0.4662 0.1027 251.34); /* #285C91 */
+  --info-soft: oklch(0.9355 0.0173 248.01);
+  --four-soft: oklch(0.9321 0.0355 141.39);
+  --six: oklch(0.5166 0.1054 159.58);
+
+  /* Motion tokens */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --motion-score: 120ms;
+  --motion-delivery: 160ms;
+  --motion-four: 220ms;
+  --motion-six: 280ms;
+  --motion-wicket: 300ms;
+  --motion-confirm: 180ms;
+  --motion-points: 240ms;
+  --motion-chat: 120ms;
+  --motion-connection: 160ms;
+  --motion-dialog: 200ms;
+
+  /* Layout tokens */
+  --bottom-nav-h: 60px;
+  --compact-score-h: 48px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+@keyframes pulse-dot {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-mark {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes row-flash {
+  from {
+    background-color: var(--flash-color, var(--muted));
+  }
+  to {
+    background-color: transparent;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes confirm-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes points-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+@keyframes pending-dots {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Tabular numerals wherever numbers change in place. */
+@utility tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Small uppercase label used for metadata rows. */
+@utility eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* 44px minimum touch target. */
+@utility tap {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+@utility focus-ring-lime {
+  &:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 2px;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@keyframes score-emphasis {
+  from {
+    color: var(--lime);
+  }
+  to {
+    color: inherit;
+  }
+}

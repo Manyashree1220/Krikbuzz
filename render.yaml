@@ -9,6 +9,7 @@ services:
     name: krikbuzz-backend
     runtime: docker
     plan: free
+    region: singapore
     rootDir: backend
     dockerfilePath: ./Dockerfile
     dockerContext: .

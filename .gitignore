@@ -38,6 +38,8 @@ build/
 **/.nitro/
 .wrangler/
 **/.wrangler/
+.vercel/
+**/.vercel/
 *.tsbuildinfo
 
 # Coverage & test artifacts

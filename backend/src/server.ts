@@ -77,8 +77,8 @@ async function bootstrap(): Promise<void> {
   const wsServer = attachWebSocketServer(server, wsHub);
 
   await new Promise<void>((resolve) => {
-    server.listen(env.PORT, () => {
-      logger.info({ port: env.PORT }, 'HTTP and WebSocket server listening');
+    server.listen(env.PORT, '0.0.0.0', () => {
+      logger.info({ port: env.PORT, host: '0.0.0.0' }, 'HTTP and WebSocket server listening');
       resolve();
     });
   });

@@ -41,9 +41,9 @@ Uses [render.yaml](render.yaml) and the existing multi-stage [backend/Dockerfile
 | `JWT_EXPIRES_IN` | `1h` |
 | `BCRYPT_ROUNDS` | `12` |
 | `SIMULATOR_ENABLED` | `true` (`false` to conserve Neon free-tier compute) |
-| `SIMULATOR_INTERVAL_MS` | `5000` (slower than local `2500` to reduce DB write/compute load) |
+| `SIMULATOR_INTERVAL_MS` | `2500` (meets mandatory `<= 3000ms` delivery cadence) |
 | `SIMULATOR_MATCH_ID` | `demo` |
-| `AI_PROVIDER` | `none` (zero-budget safe default) or `gemini` |
+| `AI_PROVIDER` | `gemini` (set `GEMINI_API_KEY` in Render; falls back honestly to unconfigured/deterministic if blank) |
 | `GEMINI_API_KEY` | Optional; backend-only, never exposed to Vercel |
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
 | `AI_MAX_RPM` | `15` |

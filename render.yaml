@@ -36,7 +36,7 @@ services:
       - key: SIMULATOR_ENABLED
         value: "true"
       - key: SIMULATOR_INTERVAL_MS
-        value: "5000" # Conservative cadence for Neon free-tier compute
+        value: "2500" # Meets mandatory <= 3000ms delivery cadence requirement
       - key: SIMULATOR_MATCH_ID
         value: demo
       - key: SIMULATOR_LOCK_RETRY_MS
@@ -64,7 +64,7 @@ services:
       - key: CHAT_MAX_MESSAGE_LENGTH
         value: "500"
       - key: AI_PROVIDER
-        value: none # Switch to "gemini" only when GEMINI_API_KEY is set in dashboard
+        value: gemini # Falls back to UnconfiguredAiProvider if GEMINI_API_KEY is unset
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL

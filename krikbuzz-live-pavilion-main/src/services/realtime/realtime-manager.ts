@@ -342,8 +342,11 @@ export class RealtimeManager {
       case "heartbeat":
         return;
       case "error":
-        if (event.code === "MATCH_NOT_FOUND") {
-          this.sink.setMatchFailure({ kind: "not_found" });
+        if (event.code === "MATCH_NOT_FOUND" || event.code === "MISSING_MATCH_ID" || event.code === "INVALID_SINCE") {
+          this.clearTimer("quiet");
+          this.closeSocket();
+          this.phase = "waiting";
+          if (event.code === "MATCH_NOT_FOUND") this.sink.setMatchFailure({ kind: "not_found" });
           this.sink.setConnection({ status: "unavailable" });
         }
         return;

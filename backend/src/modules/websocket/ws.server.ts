@@ -17,14 +17,32 @@ function sendRawErrorAndClose(
   errorCode: string,
   message: string,
 ): void {
-  if (ws.readyState === WebSocket.OPEN) {
-    const payload: WsErrorMessage = { type: 'error', code: errorCode, message };
+  if (ws.readyState !== WebSocket.OPEN) {
+    return;
+  }
+  const payload: WsErrorMessage = { type: 'error', code: errorCode, message };
+  const reason = message.slice(0, 120);
+  const closeNow = (): void => {
     try {
-      ws.send(JSON.stringify(payload));
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.close(closeCode, reason);
+      }
     } catch {
-      // Ignore send failure during rejection
+      ws.terminate();
     }
-    ws.close(closeCode, message.slice(0, 120));
+    const forceCloseTimer = setTimeout(() => {
+      if (ws.readyState !== WebSocket.CLOSED) {
+        ws.terminate();
+      }
+    }, 1500);
+    forceCloseTimer.unref();
+  };
+  try {
+    ws.send(JSON.stringify(payload), () => {
+      closeNow();
+    });
+  } catch {
+    closeNow();
   }
 }
 

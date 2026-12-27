@@ -87,14 +87,32 @@ export class WebSocketHub {
   }
 
   private sendErrorAndClose(ws: WebSocket, code: number, errorCode: string, message: string): void {
-    if (ws.readyState === WebSocket.OPEN) {
+    if (ws.readyState !== WebSocket.OPEN) {
+      return;
+    }
+    const errorMsg: WsErrorMessage = { type: 'error', code: errorCode, message };
+    const reason = message.slice(0, 120);
+    const closeNow = (): void => {
       try {
-        const errorMsg: WsErrorMessage = { type: 'error', code: errorCode, message };
-        ws.send(JSON.stringify(errorMsg));
+        if (ws.readyState === WebSocket.OPEN) {
+          ws.close(code, reason);
+        }
       } catch {
-        // Ignore send failure while closing invalid connection
+        ws.terminate();
       }
-      ws.close(code, message.slice(0, 120));
+      const forceCloseTimer = setTimeout(() => {
+        if (ws.readyState !== WebSocket.CLOSED) {
+          ws.terminate();
+        }
+      }, 1500);
+      forceCloseTimer.unref();
+    };
+    try {
+      ws.send(JSON.stringify(errorMsg), () => {
+        closeNow();
+      });
+    } catch {
+      closeNow();
     }
   }
 

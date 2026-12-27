@@ -75,9 +75,10 @@ See [.env.example](./.env.example). Key variables:
 | `AI_API_KEY` | empty | Optional OpenAI-compatible key |
 | `AI_MODEL` | `gpt-4o-mini` | Optional OpenAI-compatible model |
 | `COMMENTARY_WORKER_ENABLED` | `true` | Enable background commentary worker |
-| `COMMENTARY_POLL_INTERVAL_MS` | `1500` | Worker poll interval (ms) |
-| `COMMENTARY_BATCH_SIZE` | `5` | Max jobs claimed per poll |
-| `COMMENTARY_MAX_CONCURRENCY` | `2` | Max simultaneous Gemini commentary requests |
+| `COMMENTARY_POLL_INTERVAL_MS` | `15000` | Worker poll interval (ms) |
+| `COMMENTARY_BATCH_SIZE` | `100` | Max jobs claimed per batch (fits 34.5k balls/day under 350 RPD) |
+| `COMMENTARY_MAX_BATCH_WAIT_MS` | `270000` | Max wait before flushing partial batch (ms) |
+| `COMMENTARY_MAX_CONCURRENCY` | `1` | Max simultaneous Gemini commentary requests |
 | `COMMENTARY_MAX_ATTEMPTS` | `3` | Retry cap before marking job `FAILED` |
 
 > **AI Provider Status Note:** When `GEMINI_API_KEY` is blank or `AI_PROVIDER=none`, live LLM calls are NOT executed. Moderation uses deterministic rules + fail-closed protection (`provider: "rule-fallback"` / `"fail-closed-fallback"`), commentary uses fact-grounded fallback lines (`provider: "deterministic-fallback"`), and Ask the Match uses verified DB queries (`provider: "deterministic-db"`).

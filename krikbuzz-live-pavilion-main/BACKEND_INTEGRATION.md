@@ -22,7 +22,7 @@ Never put secrets or LLM API keys in `VITE_*` variables; they are embedded in th
 
 ## 2. Feature Switches for Unconfirmed Endpoints
 
-In [contract-capabilities.ts](file:///c:/Users/manya/Desktop/krikbuzz-live-pavilion-main/src/services/adapters/contract-capabilities.ts):
+In [contract-capabilities.ts](src/services/adapters/contract-capabilities.ts):
 
 ```ts
 export const PROPOSED_ENDPOINTS = {

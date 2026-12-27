@@ -27,11 +27,12 @@ All automated checks and deployment configs remain under human owner control:
 - **SDK / Provider:** Official Google Gen AI SDK (`@google/genai`) wrapped by `GeminiProvider` (`backend/src/modules/ai/gemini.provider.ts`), implementing the shared `AiProvider` interface. Optional OpenAI-compatible provider remains available via `AI_PROVIDER=openai`.
 - **Configured Default Model:** `gemini-3.5-flash-lite` (`GEMINI_MODEL`).
 - **Current Production Status (verified `2026-12-27` via `GET https://krikbuzz-backend-kiea.onrender.com/api/ai/status`):**
-  - `provider`: `"none"`
-  - `model`: `null`
-  - `configured`: `false`
-  - `commentaryQueue.status`: `"unconfigured"`
-  - **Impact:** Live Gemini API calls are **NOT active** in the current production deployment (`render.yaml` explicitly defaults `AI_PROVIDER: none` to maintain a ₹0 budget). All three AI-integrated features currently run their documented deterministic fallbacks in production.
+  - `provider`: `"gemini"`
+  - `model`: `"gemini-3.5-flash-lite"`
+  - `configured`: `true`
+  - `circuitBreaker.state`: `"CLOSED"`
+  - `commentaryQueue.status`: `"healthy"` (first live 100-ball batch completed: `commentaryUsed: 1`, `failed: 0`, `completed: 2712 -> 2812`; `moderationUsed: 1`; `askUsed: 1`; `globalUsed: 3/450`).
+  - **Impact:** Live Gemini commentary (batched `100` balls / `<=270s`), contextual moderation, and Ask `LAST_OVER` phrasing are **active in production**, with deterministic fallbacks preserved for safety/outage/quota ceilings.
 
 ### Runtime Features, Grounding, & Fallbacks
 

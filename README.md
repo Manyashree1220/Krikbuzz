@@ -37,7 +37,7 @@ It combines an **Express 5 + Prisma 6 + PostgreSQL + Native WebSocket (`ws`) + G
 | Over predictions & auto-scored leaderboard | **Implemented & verified in production** | Valid `201`, late/duplicate `409`, atomic auto-scoring verified on leaderboard, deterministic tie-breakers |
 | Fan chat (history, WS broadcast, 5/10s rate limit) | **Implemented & verified in production** | `5 × 201` then `429` with `Retry-After: 10`; abusive text rejected `422` (`rule-fallback`) |
 | Ask the Match (grounded DB Q&A + refusal) | **Implemented & verified in production** | Accurate `deterministic-db` answers & `grounded-refusal` for unsupported/injection queries |
-| Google Gemini live LLM features | **Verified locally; pending Render key** | `@google/genai` (`gemini-3.5-flash-lite`) commentary, moderation & Ask phrasing verified locally; `render.yaml` sets `AI_PROVIDER=gemini` (owner must set `GEMINI_API_KEY` on Render) |
+| Google Gemini live LLM features | **Implemented & verified in production** | `gemini-3.5-flash-lite` active on Render (`configured: true`); batched commentary (`100` balls/call), contextual moderation & grounded `LAST_OVER` phrasing all verified live (`circuitBreaker: CLOSED`) |
 | Local backend DB integration test suite (13 suites) | **Implemented & verified historically** | Not re-run during 2026-12-27 audit because local Docker daemon was stopped; 5 unit suites (40 tests) re-verified |
 | Per-ball AI vs. deterministic commentary label in API/WS | **Not implemented** | `provider` is stored in `commentary_jobs`, but not exposed on `BallDTO` or WS `commentary` events |
 
@@ -278,7 +278,7 @@ NITRO_PRESET=vercel npm run frontend:build
 
 ## Known Limitations
 
-1. **Render dashboard env sync:** `render.yaml` now sets `SIMULATOR_INTERVAL_MS=2500` and `AI_PROVIDER=gemini`. If the live Render service uses manual dashboard overrides instead of Blueprint sync, the owner must update `SIMULATOR_INTERVAL_MS=2500`, `AI_PROVIDER=gemini`, and set secret `GEMINI_API_KEY` in the Render Environment tab.
+1. **Render dashboard env sync:** `render.yaml` sets `SIMULATOR_INTERVAL_MS=2500` and `AI_PROVIDER=gemini`. Both are live in production (`GET /api/ai/status` confirms `provider: "gemini"`, `configured: true`).
 2. **Gemini free-tier batching latency:** Under ₹0 free-tier ceilings (`15 RPM` / `500 RPD`), 2.5s cadence produces ~`34,560` balls/day, so `COMMENTARY_BATCH_SIZE=100` (`~250s` batch fill, `maxBatchWaitMs=270s`) keeps daily commentary calls around `346/day` inside the `350/day` budget. When `GEMINI_API_KEY` is blank or quota is exhausted, deterministic fallbacks are used honestly.
 3. **Render free-tier cold starts:** ~30–50s wake latency after ~15 minutes of inactivity.
 4. **Single-instance in-memory WebSocket hub:** Horizontal scaling requires Redis Pub/Sub and a transactional outbox (documented in [ARCHITECTURE.md](ARCHITECTURE.md)).

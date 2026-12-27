@@ -7,8 +7,9 @@ This document records **development AI usage** and **runtime AI usage** separate
 ## 1. Development AI Usage
 
 ### Verified Evidence in Repository
-- **Frontend Scaffold:** `krikbuzz-live-pavilion-main/.lovable/project.json` and `krikbuzz-live-pavilion-main/AGENTS.md` show the frontend originated from a Lovable project scaffold (`@lovable.dev/vite-tanstack-config`).
-- **Final Submission Compliance Audit (2026-12-27):** Conducted with **Antigravity** (AI coding assistant) to inspect the source code, scan full Git history for secrets, execute live HTTP and 50-client WebSocket production tests, run browser verification, verify fresh-clone builds/tests, consolidate root documentation (`ARCHITECTURE.md`, `AI_USAGE.md`, `README.md`, `.env.example`), and produce `SUBMISSION_AUDIT.md`.
+- **Frontend Scaffold (Lovable):** The frontend (`krikbuzz-live-pavilion-main/`) originated from a Lovable project scaffold (`@lovable.dev/vite-tanstack-config`). That build plugin is retained because it actively drives the Vite + TanStack Start + Tailwind v4 + Nitro Vercel SSR build. Unused editor-only metadata (`AGENTS.md`, `.lovable/project.json`, `bun.lock`, `bunfig.toml`, and `src/lib/lovable-error-reporting.ts`) was removed during final hygiene cleanup without altering Git history or hiding AI tool usage.
+- **AI-Assisted Engineering (Antigravity):** Used for backend/frontend integration review, debugging, test verification, final submission compliance auditing, security scanning, documentation consolidation (`README.md`, `ARCHITECTURE.md`, `AI_USAGE.md`, `SUBMISSION_AUDIT.md`), and live production verification.
+- **Human Review & Ownership:** The repository owner manages GitHub/Render/Vercel/Neon dashboards, API credentials (`GEMINI_API_KEY` set directly on Render, never committed), submission decisions, and review of generated code and commits.
 
 ### Missing / Unrecoverable Historical Details
 The Git repository contains 3 squashed/consolidated commits (`385163e`, `73426fc`, `4a71d63`) created on `2026-12-26`. Detailed prompt transcripts, exact development session dates, per-module AI attribution, and token usage counts for prior planning, code generation, debugging, test authoring, and deployment sessions are **not stored in the repository** and cannot be accurately reconstructed.
